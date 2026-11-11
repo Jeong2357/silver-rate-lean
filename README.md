@@ -1,24 +1,28 @@
 # Silver-rate lower bound for gradient descent
 
-**Theorem.** There exists a constant $c>0$ such that, for every integer
-$n\geq 1$ and every predetermined real stepsize schedule $h\in\mathbb R^n$,
+**Theorem.** There exists a constant $`c>0`$ such that, for every integer
+$`n\geq 1`$ and every predetermined real stepsize schedule $`h\in\mathbb R^n`$,
 
-$$R_n(h)\geq c n^{-p},\qquad p=\log_2(1+\sqrt{2}).$$
+```math
+R_n(h)\geq c n^{-p},\qquad p=\log_2(1+\sqrt{2}).
+```
 
 The final Lean declaration is
 [`SilverAudit.Release.silver_rate_lower_bound`](SilverAudit/ReleaseTheorem.lean).
-Here $x_t=x_{t-1}-h_t\nabla f(x_{t-1})$ for $1\leq t\leq n$, and
+Here $`x_t=x_{t-1}-h_t\nabla f(x_{t-1})`$ for $`1\leq t\leq n`$, and
 
-$$R_n(h)=\sup_{d\geq 1}\ \sup_{\substack{f:\mathbb R^d\to\mathbb R\text{ convex},\\
-\|\nabla f(x)-\nabla f(y)\|\leq\|x-y\|\ \forall x,y}}
-\ \sup_{x_*\in\operatorname{argmin}f}\ \sup_{x_0\ne x_*}
-\frac{2\bigl(f(x_n)-f(x_*)\bigr)}{\|x_0-x_*\|^2}.$$
+```math
+R_n(h)=\sup_{d\geq 1}\ \sup_{\substack{f:\mathbb R^d\to\mathbb R\text{ convex},\\
+\lVert\nabla f(x)-\nabla f(y)\rVert\leq\lVert x-y\rVert\ \forall x,y}}
+\ \sup_{x_\star\in\mathrm{argmin}f}\ \sup_{x_0\ne x_\star}
+\frac{2\bigl(f(x_n)-f(x_\star)\bigr)}{\lVert x_0-x_\star\rVert^2}.
+```
 
 The supremum ranges over all positive finite Euclidean dimensions, objectives
 with a minimizer, and distinct starting/minimizing points. It is represented in
-`ENNReal`, so it may be infinite. The error is evaluated at the last iterate $x_n$.
+`ENNReal`, so it may be infinite. The error is evaluated at the last iterate $`x_n`$.
 The stepsizes may depend on the horizon, may be negative or zero, and are fixed
-before the objective and trajectory are chosen. The constant $c$ is independent
+before the objective and trajectory are chosen. The constant $`c`$ is independent
 of the horizon and schedule. See the [definitions](SilverAudit/Problem.lean).
 
 Version: 1.0.0.
@@ -62,14 +66,14 @@ The [release theorem](SilverAudit/ReleaseTheorem.lean) has type:
 
 `Release.p` abbreviates `Problem.silverExponent`, and
 `Release.R n h = Problem.worstCase (List.ofFn h)`. The release proof takes the
-core constant $c_0$ and sets $c=c_0 2^{-p}$, using $n+1\leq 2n$ for $n\geq1$.
+core constant $`c_0`$ and sets $`c=c_0 2^{-p}`$, using $`n+1\leq 2n`$ for $`n\geq1`$.
 The core statement also covers the empty schedule. No explicit numerical
-value of $c$ is extracted.
+value of $`c`$ is extracted.
 
 `Problem.Admissible` requires global convexity, an actual gradient at every
-point, and a globally 1-Lipschitz gradient. A minimizer and $x_0\ne x_*$ enter
+point, and a globally 1-Lipschitz gradient. A minimizer and $`x_0\ne x_\star`$ enter
 `Problem.realizedErrors`. `Space m` is Euclidean space on `Fin (m+1)`, so varying
-`m : ℕ` covers precisely dimensions $1,2,\ldots$. `Problem.iterate` is a left
+`m : ℕ` covers precisely dimensions $`1,2,\ldots`$. `Problem.iterate` is a left
 fold of the GD update over the full list. These definitions specify the
 objective class and performance measure used in the theorem.
 
@@ -84,12 +88,12 @@ The upper bound uses a recursive silver energy certificate and zero padding.
   *Acceleration by stepsize hedging: Silver Stepsize Schedule for smooth convex
   optimization*, Mathematical Programming 213, 1105–1118 (2025),
   [doi:10.1007/s10107-024-02164-2](https://doi.org/10.1007/s10107-024-02164-2),
-  Theorem 1, establishes the silver-schedule $O(n^{-p})$ final-iterate upper
+  Theorem 1, establishes the silver-schedule $`O(n^{-p})`$ final-iterate upper
   rate for smooth convex optimization.
 - Yuhan Ye and Kaizhao Liu, *Silver Rate Is (Almost) Optimal for Gradient
   Descent*, [arXiv:2609.09152v2](https://arxiv.org/abs/2609.09152v2),
   Theorem 1.1, gives a lower bound
-  $n^{-p-O(\sqrt{\log\log n/\log n})}$ for sufficiently large horizons and
+  $`n^{-p-O(\sqrt{\log\log n/\log n})}`$ for sufficiently large horizons and
   nonnegative predetermined schedules.
 
 ## Reproduce the verification
@@ -144,8 +148,7 @@ See [release notes](RELEASE_NOTES.md) and [formal definitions](docs/SCOPE.md).
 metadata, and `GPL-3.0-only` license identifier. The same identifier is
 recorded in [.zenodo.json](.zenodo.json), and each original Lean source has an
 SPDX header. [LICENSE](LICENSE) contains the complete GNU GPL version 3 text;
-the original code is licensed under version 3 only. A software DOI and public
-release URL have not been assigned.
+the original code is licensed under version 3 only.
 
 External code retains its existing copyrights and licenses. The dependency
 source trees are unchanged and obtained separately by Lake. Their root license

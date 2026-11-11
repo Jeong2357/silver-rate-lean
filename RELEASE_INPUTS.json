@@ -2,11 +2,12 @@
   "original_code_license": "GPL-3.0-only",
   "release_target": "v1.0.0",
   "sha256": {
+    ".github/workflows/lean.yml": "f13c3e6065cb89333e44ab40bdf36d8383cefede0b05aa8b43d7addb68cf4a47",
     ".gitignore": "0d75a692a7599f64ea34a34407a33137f0775c7bce87b27d694ab62f0a65a729",
     ".zenodo.json": "a1435c540717ccf04eaee6320a79a69e070dd11777cc2839293140d69779888f",
     "CITATION.cff": "4ce24c431293a17b57b5afd0ff71beb3c395fa6c4277daa2318cad4a5213f5d6",
     "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
-    "README.md": "1f6355619e8b73ae59f98c25d35f6fe49424bb8ee2bbc24ae14b6d8fd39330be",
+    "README.md": "538208597285dae627efaa9c973a7846b9a5cebc6e660576bf1efbf5e8d48020",
     "RELEASE_NOTES.md": "0cde56c82c9868d57d0d5d72c1473e48199f5771ec7f4ea62830c921aed8b020",
     "ReleaseAudit.lean": "9872579ec596c248fec76df7d25dfe9422b7eaa783d384969c85f80d42c80cdb",
     "SilverAudit.lean": "83eac7c3083e716e5d573a3dbfbd7448d21309d223965546e5c58ce5a0df1bd4",
