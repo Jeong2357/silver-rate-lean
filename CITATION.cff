@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: >-
+  Please cite this software using these metadata.
+type: software
+title: "Silver-rate lower bound for gradient descent: Lean formalization"
+version: 1.0.0
+repository-code: https://github.com/Jeong2357/silver-rate-lean
+license: GPL-3.0-only
+authors:
+  - family-names: Jeong
+    given-names: Yechan
+    affiliation: Department of Mathematical Sciences, Seoul National University
+    email: yechan@snu.ac.kr
+    orcid: https://orcid.org/0009-0000-1476-0666
+  - family-names: Hong
+    given-names: Youngjoon
+    affiliation: Department of Mathematical Sciences, Seoul National University
+    email: hongyj@snu.ac.kr
+    orcid: https://orcid.org/0000-0003-4956-8660
+abstract: >-
+  A Lean formalization of a uniform Omega(n^(-p)) lower bound for gradient
+  descent with arbitrary predetermined real stepsizes, where
+  p = log(1 + sqrt(2)) / log(2), for the worst-case normalized final error
+  over convex functions with 1-Lipschitz gradient in all positive finite
+  Euclidean dimensions.
+keywords:
+  - Lean
+  - formal verification
+  - gradient descent
+  - stepsize schedules
+  - lower bounds
